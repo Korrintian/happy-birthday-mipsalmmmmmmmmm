@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF 8" />
+ <meta name="viewport" content="width=device width, initial scale=1.0" />
+ <title>Happy Birthday, My Lovely Babe, Favour! 💜💙</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com" />
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
+ <style>
+    :root {
+      --purple-main: #7c3aed;
+      --purple-glow: #a855f7;
+      --blue-main: #2563eb;
+      --blue-glow: #38bdf8;
+      --lavender: #e9d5ff;
+      --ice-blue: #bae6fd;
+      --text-light: #f8fafc;
+      --text-muted: #cbd5e1;
+      --glass-bg: rgba(25, 20, 52, 0.62);
+      --glass-border: rgba(196, 181, 253, 0.24);
+      --card-shadow: 0 20px 50px rgba(7, 5, 20, 0.65);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: radial-gradient(circle at 15% 15%, #1e1645 0%, #0d0b21 48%, #071329 100%);
+      color: var(--text-light);
+      font-family: 'Plus Jakarta Sans', apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    #ambient-canvas {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .floating-particle {
+      position: absolute; bottom: -40px; opacity: 0;
+      animation: floatUp linear infinite; user-select: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.4; }
+      100% { transform: translateY(110vh) rotate(25deg) scale(1.15); opacity: 0; }
+    }
+    .top-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.85rem 1.25rem;
+      background: rgba(11, 9, 26, 0.78);
+      backdrop-filter: blur(14px); webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .brand-mark {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700;
+      background: linear-gradient(120deg, #e9d5ff, #7dd3fc);
+      webkit-background-clip: text; webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 1.2rem; list-style: none; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; font-weight: 500; }
+    .nav-links a:hover { color: #fff; }
+    .music-btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(37, 99, 235, 0.35));
+      border: 1px solid rgba(196, 181, 253, 0.4); color: #fff;
+      padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .music-btn.playing { background: linear-gradient(135deg, #7c3aed, #2563eb); }
+    .hero {
+      position: relative; z-index: 1; min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 6rem 1.25rem 4rem;
+    }
+    .hero-glow {
+      position: absolute; width: min(620px, 90vw); height: min(620px, 90vw);
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.28) 0%, rgba(37, 99, 235, 0.18) 45%, transparent 72%);
+      filter: blur(40px); z-index: 1; pointer-events: none;
+    }
+    .pet-pill {
+      display: inline-block; padding: 0.4rem 1.1rem; border-radius: 999px;
+      background: rgba(168, 85, 247, 0.16); border: 1px solid rgba(196, 181, 253, 0.35);
+      color: var(--lavender); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 1.3rem;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 6.5vw, 4.7rem);
+      font-weight: 700; line-height: 1.12; max-width: 900px; margin-bottom: 1.2rem;
+      background: linear-gradient(135deg, #ffffff 10%, #e9d5ff 50%, #7dd3fc 95%);
+      webkit-background-clip: text; webkit-text-fill-color: transparent;
+    }
+    .hero-sub { max-width: 620px; color: var(--text-muted); font-size: clamp(1rem, 2.2vw, 1.18rem); margin-bottom: 2.2rem; }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.95rem 2.1rem;
+      border-radius: 999px; border: none;
+      background: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%);
+      color: #fff; font-size: 1.02rem; font-weight: 600; text-decoration: none; cursor: pointer;
+      box-shadow: 0 10px 30px rgba(124, 58, 237, 0.45);
+    }
+    section { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 5rem 1.25rem; }
+    .section-header { text-align: center; margin-bottom: 2.8rem; }
+    .section-tag { display: inline-block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; color: #93c5fd; margin-bottom: 0.45rem; }
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif; font-size: clamp(1.95rem, 4.5vw, 3rem); font-weight: 700;
+      background: linear-gradient(120deg, #f3e8ff, #bae6fd); webkit-background-clip: text; webkit-text-fill-color: transparent;
+    }
+    .section-header p { max-width: 600px; margin: 0.7rem auto 0; color: var(--text-muted); font-size: 0.96rem; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .letter-card {
+      background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 24px;
+      padding: clamp(1.6rem, 4vw, 3.2rem); box-shadow: var(--card-shadow);
+      backdrop-filter: blur(16px); webkit-backdrop-filter: blur(16px); max-width: 820px; margin: 0 auto;
+    }
+    .letter-salutation { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-style: italic; color: #e9d5ff; margin-bottom: 1.2rem; }
+    .letter-body p { margin-bottom: 1.15rem; color: #f1f5f9; font-size: 1.02rem; }
+    .letter-signoff { margin-top: 1.8rem; font-family: 'Caveat', cursive; font-size: 1.8rem; color: #93c5fd; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; align-items: start; }
+    .polaroid-card {
+      background: linear-gradient(180deg, #fdfcff 0%, #f3e8ff 100%); color: #1e1b4b;
+      padding: 0.8rem 0.8rem 1.25rem; border-radius: 10px;
+      box-shadow: 0 14px 32px rgba(5, 4, 18, 0.55); cursor: pointer;
+      transition: transform 0.3s ease; transform: rotate(var(--tilt, 0deg));
+    }
+    .polaroid-card:hover { transform: rotate(0deg) translateY(5px) scale(1.02); z-index: 5; }
+    .polaroid-frame { width: 100%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: #1e1b4b; }
+    .polaroid-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .polaroid-caption { font-family: 'Caveat', cursive; font-size: 1.28rem; font-weight: 600; text-align: center; margin-top: 0.8rem; color: #2e1065; line-height: 1.25; }
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(6, 5, 18, 0.92); backdrop-filter: blur(10px);
+      z-index: 200; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 1.5rem;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 75vh; border-radius: 12px; border: 2px solid rgba(233, 213, 255, 0.35); }
+    .lightbox-caption { font-family: 'Caveat', cursive; font-size: 1.65rem; color: #e9d5ff; margin-top: 0.9rem; text-align: center; }
+    .lightbox-controls { display: flex; gap: 0.9rem; margin-top: 0.9rem; }
+    .lightbox-btn { background: rgba(124, 58, 237, 0.45); border: 1px solid rgba(233, 213, 255, 0.35); color: #fff; padding: 0.5rem 1.15rem; border-radius: 999px; cursor: pointer; font-size: 0.92rem; }
+    .reasons-controls { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin-bottom: 1.8rem; }
+    .search-input {
+      flex: 1 1 250px; max-width: 380px; padding: 0.72rem 1.15rem; border-radius: 999px;
+      border: 1px solid var(--glass-border); background: rgba(15, 13, 38, 0.85); color: #fff; font-size: 0.94rem; outline: none;
+    }
+    .filter-btn {
+      padding: 0.7rem 1.2rem; border-radius: 999px; border: 1px solid var(--glass-border);
+      background: rgba(30, 25, 68, 0.7); color: var(--lavender); font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    }
+    .spotlight-box {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.28), rgba(37, 99, 235, 0.28));
+      border: 1px solid rgba(196, 181, 253, 0.4); border-radius: 18px; padding: 1.4rem;
+      text-align: center; max-width: 680px; margin: 0 auto 2rem; display: none;
+    }
+    .spotlight-box.show { display: block; }
+    .spotlight-num { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.12em; color: #7dd3fc; }
+    .spotlight-text { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; color: #fff; margin-top: 0.3rem; }
+    .reasons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.95rem; }
+    .reason-card {
+      background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 16px;
+      padding: 1.1rem 1.2rem; display: flex; align-items: flex-start; gap: 0.8rem;
+    }
+    .reason-badge {
+      flex-shrink: 0; min-width: 2.3rem; height: 2rem; padding: 0 0.45rem; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.45), rgba(37, 99, 235, 0.45));
+      color: #e9d5ff; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    }
+    .reason-text { font-size: 0.95rem; color: #f1f5f9; }
+    .pagination-bar { display: flex; justify-content: center; align-items: center; gap: 0.9rem; margin-top: 1.8rem; flex-wrap: wrap; }
+    .dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 1.3rem; }
+    .prayer-card, .adore-card {
+      background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 20px;
+      padding: 1.55rem; box-shadow: 0 12px 30px rgba(7, 5, 20, 0.45);
+    }
+    .card-icon { font-size: 1.5rem; margin-bottom: 0.65rem; display: inline-block; }
+    .prayer-card h3, .adore-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: #e9d5ff; margin-bottom: 0.45rem; }
+    .prayer-card p, .adore-card p { color: var(--text-muted); font-size: 0.95rem; }
+    .surprise-wrapper { text-align: center; padding: 2.8rem 1.25rem 4.8rem; }
+    .final-reveal-box {
+      display: none; max-width: 760px; margin: 2rem auto 0;
+      background: linear-gradient(145deg, rgba(88, 28, 135, 0.45), rgba(30, 58, 138, 0.45));
+      border: 1px solid rgba(233, 213, 255, 0.45); border-radius: 24px;
+      padding: clamp(1.6rem, 4vw, 2.8rem); text-align: left;
+    }
+    .final-reveal-box.open { display: block; }
+    .final-reveal-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; color: #f3e8ff; margin-bottom: 1rem; text-align: center; }
+    .final-reveal-box p { margin-bottom: 1rem; font-size: 1.02rem; color: #f8fafc; }
+    footer { position: relative; z-index: 1; text-align: center; padding: 2rem 1rem 3rem; color: #94a3b8; font-size: 0.88rem; border-top: 1px solid rgba(196, 181, 253, 0.12); }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+ <div id="ambient canvas" aria hidden="true"></div>
+
+ <header class="top bar">
+ <div class="brand mark">Favour 💜💙</div>
+ <nav aria label="Primary Navigation">
+ <ul class="nav links">
+ <li><a href="#letter">Birthday Letter</a></li>
+ <li><a href="#memories">Our Memories</a></li>
+ <li><a href="#reasons">419 Reasons</a></li>
+ <li><a href="#prayers">Prayers</a></li>
+ <li><a href="#adore">I Adore You</a></li>
+ </ul>
+ </nav>
+ <button id="musicToggle" class="music btn" type="button">🎵 Play Soft Melody</button>
+ </header>
+
+ <main>
+ <section class="hero" id="welcome">
+ <div class="hero glow" aria hidden="true"></div>
+ <span class="pet pill">To My Sweetheart • My Chipmunk • My Sweet Girl</span>
+ <h1>HAPPY BIRTHDAY, MY LOVELY BABE, FAVOUR! 💜</h1>
+ <p class="hero sub">
+ Today is all about celebrating the most amazing soul in my world, my darling baby, Achuchu Poyoyo, and my favorite person. I put this little corner of the internet together just for you. 💙
+ </p>
+ <a href="#letter" class="cta btn">Open Your Surprise ✨</a>
+ </section>
+
+ <section id="letter" class="reveal">
+ <div class="section header">
+ <span class="section tag">From My Heart To Yours</span>
+ <h2>A Birthday Letter For You, My Baby</h2>
+ </div>
+ <article class="letter card">
+ <p class="letter salutation">Happy Birthday, my darling baby Favour,</p>
+ <div class="letter body">
+ <p>
+ I wanted to give you something personal today, something that stays with you and reminds you how deeply you are loved, not just on your birthday, but on every single ordinary day in between.
+ </p>
+ <p>
+ Having you in my life has been one of the best gifts I could ever ask for. Whether you are being your playful, goofy self, clinging onto me like my favorite Chipmunk, sharing our fun amebo gists, doing eye service across the room, or simply talking with me about your day, you have a way of making everything around you feel lighter, warmer, and calmer. You don't even have to try hard, just being yourself is already more than enough.
+ </p>
+ <p>
+ I admire your heart, your sweetness, your smile, and the genuine warmth you bring into my world. You make me feel appreciated, understood, and genuinely happy in ways I don't take for granted for a second. Whenever I look at you, I am reminded how lucky I am to call you my sweet girl.
+ </p>
+ <p>
+ As you step into this new year of your life, my biggest wish is that you experience the same love, peace, and happiness that you bring into mine. May every dream you carry find room to grow, and may you always remember how cherished you are.
+ </p>
+ </div>
+ <div class="letter signoff">Happy Birthday, my lovely babe. Forever yours 💜💙</div>
+ </article>
+ </section>
+
+ <section id="memories" class="reveal">
+ <div class="section header">
+ <span class="section tag">Snapshots of You & Us</span>
+ <h2>Our Memories 📸</h2>
+ <p>Tap any photograph to view it full size. Every frame holds a smile I never want to forget.</p>
+ </div>
+ <div class="gallery grid" id="galleryGrid"></div>
+ </section>
+
+ <div class="lightbox" id="lightbox" role="dialog" aria modal="true" aria label="Full Size Photo Viewer">
+ <img id="lbImg" src="" alt="Full size memory" />
+ <div class="lightbox caption" id="lbCaption"></div>
+ <div class="lightbox controls">
+ <button class="lightbox btn" id="lbPrev" type="button">← Previous</button>
+ <button class="lightbox btn" id="lbClose" type="button">Close ✕</button>
+ <button class="lightbox btn" id="lbNext" type="button">Next →</button>
+ </div>
+ </div>
+
+ <section id="reasons" class="reveal">
+ <div class="section header">
+ <span class="section tag">Every Little Detail Counts</span>
+ <h2>419 THINGS I LOVE ABOUT YOU ❤️</h2>
+ <p>Explore all 419 reasons, search by number or keyword, or pull up a random reason whenever you need a reminder.</p>
+ </div>
+
+ <div class="reasons controls">
+ <input type="text" id="reasonSearch" class="search input" placeholder="Search a number (1 to 419) or keyword (e.g., amebo, eyes, smile)..." aria label="Search 419 reasons" />
+ <button type="button" id="randomReasonBtn" class="filter btn">✨ Pick a Random Reason</button>
+ <button type="button" id="showAllBtn" class="filter btn">Reset View</button>
+ </div>
+
+ <div class="spotlight box" id="spotlightBox">
+ <div class="spotlight num" id="spotlightNum"></div>
+ <div class="spotlight text" id="spotlightText"></div>
+ </div>
+
+ <div class="reasons grid" id="reasonsGrid"></div>
+
+ <div class="pagination bar">
+ <button type="button" id="prevPage" class="filter btn">← Previous Page</button>
+ <span id="pageIndicator" style="color: var( lavender); font size: 0.92rem;"></span>
+ <button type="button" id="nextPage" class="filter btn">Next Page →</button>
+ </div>
+ </section>
+
+ <section id="prayers" class="reveal">
+ <div class="section header">
+ <span class="section tag">Speaking Blessings Over Your New Year</span>
+ <h2>Birthday Prayers & Wishes 🙏💜</h2>
+ <p>My sincere prayers for you, my sweetheart, as you begin this new chapter.</p>
+ </div>
+ <div class="dual grid">
+ <div class="prayer card"><span class="card icon">🌿</span><h3>Sound Health & Strength</h3><p>I pray that God blesses you with vibrant health, strength in body and mind, and energy every single day of this new year.</p></div>
+ <div class="prayer card"><span class="card icon">🛡️</span><h3>God's Constant Protection</h3><p>May the Lord surround you with His protection wherever you go, keeping you safe from every harm, worry, and unseen battle.</p></div>
+ <div class="prayer card"><span class="card icon">✨</span><h3>Wisdom & Understanding</h3><p>I pray for clarity, sound judgment, and divine wisdom in every decision you make, big or small.</p></div>
+ <div class="prayer card"><span class="card icon">🎓</span><h3>Excellence in Education & Career</h3><p>May your hard work be crowned with outstanding results, favor in your studies, and steady growth in your career path.</p></div>
+ <div class="prayer card"><span class="card icon">💎</span><h3>Success & Financial Prosperity</h3><p>I pray that your hands are blessed, your efforts yield abundance, and financial peace follows you throughout this year.</p></div>
+ <div class="prayer card"><span class="card icon">🚪</span><h3>Open Doors & New Opportunities</h3><p>May doors of favor, good connections, and life changing opportunities open effortlessly for you in the right places.</p></div>
+ <div class="prayer card"><span class="card icon">🕊️</span><h3>Genuine Peace & Joy</h3><p>Above all, I pray your heart stays anchored in real peace, unshakable happiness, and reasons to smile every day.</p></div>
+ <div class="prayer card"><span class="card icon">🌟</span><h3>Guidance & Fulfilled Dreams</h3><p>May God order your steps throughout this new year and bring your deepest dreams and aspirations to life.</p></div>
+ </div>
+ </section>
+
+ <section id="adore" class="reveal">
+ <div class="section header">
+ <span class="section tag">All The Little Things</span>
+ <h2>Things I Adore About You 💙</h2>
+ <p>The sweet, playful, and unforgettable traits that make you Achuchu Poyoyo.</p>
+ </div>
+ <div class="dual grid">
+ <div class="adore card"><span class="card icon">👀</span><h3>Your Eyes, Eye Service & Smile</h3><p>One look at your eyes, our silent eye service moments, or your genuine smile is enough to pull me out of any mood and make me grateful you are mine.</p></div>
+ <div class="adore card"><span class="card icon">🐿️</span><h3>Your Goofy, Clingy & Amebo Side</h3><p>Whether you are acting like my adorable little Chipmunk, refusing to let go, or sharing our fun amebo gists, your playful energy is my favorite thing.</p></div>
+ <div class="adore card"><span class="card icon">💫</span><h3>Your Height & Presence</h3><p>Everything about how you carry yourself, your height, your posture, and your effortless charm always catches my attention.</p></div>
+ <div class="adore card"><span class="card icon">🌸</span><h3>Body Language & Little Habits</h3><p>How we communicate with every part of the body and the small, unscripted habits you have without even trying make you so easy to adore.</p></div>
+ </div>
+ </section>
+
+ <section class="surprise wrapper reveal" id="surprise">
+ <button type="button" id="finalSurpriseBtn" class="cta btn">One Last Surprise, Sweetheart 💌</button>
+ <div class="final reveal box" id="finalRevealBox">
+ <h3>You Mean The World To Me, Favour 💜💙</h3>
+ <p>If you scrolled all the way down here, I hope you can feel even a fraction of how much love went into every word on this page.</p>
+ <p>You are not just my girlfriend, you are my safe space, my favorite laugh, my darling baby, and the person I always want to share my best moments with. Thank you for being you, for loving me the way you do, and for making life so much sweeter.</p>
+ <p style="text align: center; font weight: 600; color: #bae6fd; margin top: 1.3rem;">Happy Birthday once again, my sweet girl. Here is to many more birthdays together! 🎂✨💜💙</p>
+ </div>
+ </section>
+ </main>
+
+ <footer>Made with all my love for Favour • Purple & Blue Forever 💜💙</footer>
+
+ <script>
+ const PHOTOS = [
+ [
+ "IMG 20241204 WA0107_1.jpg",
+ "Where so many beautiful memories began \ud83d\udc9c"
+ ],
+ [
+ "IMG 20250817 WA0023_1.jpg",
+ "One of my favorite moments with my sweet girl \ud83d\udc99"
+ ],
+ [
+ "IMG 20250817 WA0029_1.jpg",
+ "That smile that never fails to brighten my day \u2728"
+ ],
+ [
+ "IMG 20250817 WA0030_2.jpg",
+ "Pure joy, effortless beauty, and good vibes \ud83d\udc9c"
+ ],
+ [
+ "IMG 20251005 WA0033(1)_1.jpg",
+ "My darling baby looking stunning as always \ud83d\udc99"
+ ],
+ [
+ "IMG 20251016 WA0018_1.jpg",
+ "A moment worth freezing in time \u2728"
+ ],
+ [
+ "IMG 20251214 WA0088.jpg",
+ "My Chipmunk bringing warmth everywhere she goes \ud83d\udc9c"
+ ],
+ [
+ "IMG 20251221 WA0121.jpg",
+ "December memories with my favorite person \ud83d\udc99"
+ ],
+ [
+ "IMG 20251225 WA0019(1).jpg",
+ "Festive smiles and unforgettable company \u2728"
+ ],
+ [
+ "IMG 20251226 WA0021.jpg",
+ "Every snapshot of you is a favorite of mine \ud83d\udc9c"
+ ],
+ [
+ "IMG 20260412 WA0062.jpg",
+ "Radiant, graceful, and completely unforgettable \ud83d\udc99"
+ ],
+ [
+ "IMG 20260727 WA0019(1).jpg",
+ "Sweet moments with Achuchu Poyoyo \u2728"
+ ],
+ [
+ "IMG 20260729 WA0040.jpg",
+ "Always glowing, always loved \ud83d\udc9c"
+ ],
+ [
+ "IMG 20261207 WA0023.jpg",
+ "Here is to celebrating you today and always \ud83d\udc99"
+ ]
+];
+ const REASONS_419 = [
+ "Your love.",
+ "Your beautiful eyes.",
+ "Your height.",
+ "Your goofiness.",
+ "Your clinginess.",
+ "Your smile.",
+ "Your laughter.",
+ "Your personality.",
+ "The way you make me feel.",
+ "Your little habits.",
+ "Our amebo moments when we gist about every single detail.",
+ "Our eye service moments when we understand each other without saying a word.",
+ "How we can communicate with every part of the body, from a subtle glance to a squeeze of the hand.",
+ "How naturally our gists flow when we are catching up on everything happening around us.",
+ "The way your eyes tell me what you are thinking even in a crowded room.",
+ "How expressive your face, hands, shoulders, and eyes are when you talk.",
+ "How genuinely kind you are to the people around you.",
+ "The softness in your voice when you are sleepy or relaxed.",
+ "How excited you get over the smallest good news.",
+ "The way your face lights up when you are genuinely happy.",
+ "Your loyalty and how fiercely you care about the people you love.",
+ "How natural it feels to talk to you about anything.",
+ "Your playful side that always catches me off guard.",
+ "The comfort I feel just knowing you are in my corner.",
+ "How you never pretend to be someone you are not.",
+ "The warmth you carry with you everywhere you go.",
+ "Your sweet, affectionate energy when we are together.",
+ "The way you look at me when you think I am not paying attention.",
+ "How you make ordinary days feel worth remembering.",
+ "Your sense of humor and the random jokes that make us both laugh.",
+ "How thoughtful you are when it comes to the little details.",
+ "Your resilience when things get busy or overwhelming.",
+ "The peace I feel whenever I hear your voice.",
+ "How effortlessly gorgeous you look without even trying.",
+ "Your honesty and the sincerity behind your words.",
+ "The way you brighten my mood even on stressful days.",
+ "How much pride I feel just calling you mine.",
+ "Your patience and understanding when life gets hectic.",
+ "The gentle way you check up on me to make sure I am okay.",
+ "Your determination to grow and become the best version of yourself.",
+ "Our amebo sessions where no story goes untold and every detail gets analyzed together.",
+ "Our eye service moments that say everything we need to say in half a second.",
+ "How we can communicate with every part of the body, turning tiny gestures into a whole language of our own.",
+ "How deeply you care about the people lucky enough to be close to you.",
+ "The effortless grace you bring into every room you walk into.",
+ "How easy it is to be completely myself whenever I am with you.",
+ "The way your laugh instantly resets my mood.",
+ "Your sweet, clingy moments that remind me how much you want me close.",
+ "How thoughtful your prayers and good wishes always are.",
+ "The genuine warmth behind every hug and every message from you.",
+ "Your curiosity and the interesting way you see the world.",
+ "How calming your presence is when everything around feels noisy.",
+ "The cute expressions you make when you are thinking deeply.",
+ "Your confidence mixed with genuine humility.",
+ "How you celebrate my wins like they are your own.",
+ "The way you remember small things I mentioned in passing.",
+ "Your soft heart and empathy for others.",
+ "How fun it is just doing nothing at all when I am with you.",
+ "Your natural beauty, inside and out.",
+ "The energy you bring into my life every single week.",
+ "How deeply you love without holding back.",
+ "Your voice notes and messages that I always look forward to.",
+ "The way a single look from across the room starts our silent eye service.",
+ "How our body language speaks volumes even when we stay quiet.",
+ "How much fun our amebo gists are whenever we compare notes on life.",
+ "Simply because you are Favour, my sweetheart, my darling baby, and my favorite person.",
+ "Our amebo sessions where no story goes untold and every detail gets analyzed together.",
+ "Our eye service moments that say everything we need to say in half a second.",
+ "How we can communicate with every part of the body, turning tiny gestures into a whole language of our own.",
+ "How deeply you care about the people lucky enough to be close to you.",
+ "The effortless grace you bring into every room you walk into.",
+ "How easy it is to be completely myself whenever I am with you.",
+ "The way your laugh instantly resets my mood.",
+ "Your sweet, clingy moments that remind me how much you want me close.",
+ "How thoughtful your prayers and good wishes always are.",
+ "The genuine warmth behind every hug and every message from you.",
+ "Your curiosity and the interesting way you see the world.",
+ "How calming your presence is when everything around feels noisy.",
+ "The cute expressions you make when you are thinking deeply.",
+ "Your confidence mixed with genuine humility.",
+ "How you celebrate my wins like they are your own.",
+ "The way you remember small things I mentioned in passing.",
+ "Your soft heart and empathy for others.",
+ "How fun it is just doing nothing at all when I am with you.",
+ "Your natural beauty, inside and out.",
+ "The energy you bring into my life every single week.",
+ "How deeply you love without holding back.",
+ "Your voice notes and messages that I always look forward to.",
+ "The way a single look from across the room starts our silent eye service.",
+ "How our body language speaks volumes even when we stay quiet.",
+ "How much fun our amebo gists are whenever we compare notes on life.",
+ "Simply because you are Favour, my sweetheart, my darling baby, and my favorite person.",
+ "Our amebo sessions where no story goes untold and every detail gets analyzed together.",
+ "Our eye service moments that say everything we need to say in half a second.",
+ "How we can communicate with every part of the body, turning tiny gestures into a whole language of our own.",
+ "How deeply you care about the people lucky enough to be close to you.",
+ "The effortless grace you bring into every room you walk into.",
+ "How easy it is to be completely myself whenever I am with you.",
+ "The way your laugh instantly resets my mood.",
+ "Your sweet, clingy moments that remind me how much you want me close.",
+ "How thoughtful your prayers and good wishes always are.",
+ "The genuine warmth behind every hug and every message from you.",
+ "Your curiosity and the interesting way you see the world.",
+ "How calming your presence is when everything around feels noisy.",
+ "The cute expressions you make when you are thinking deeply.",
+ "Your confidence mixed with genuine humility.",
+ "How you celebrate my wins like they are your own.",
+ "The way you remember small things I mentioned in passing.",
+ "Your soft heart and empathy for others.",
+ "How fun it is just doing nothing at all when I am with you.",
+ "Your natural beauty, inside and out.",
+ "The energy you bring into my life every single week.",
+ "How deeply you love without holding back.",
+ "Your voice notes and messages that I always look forward to.",
+ "The way a single look from across the room starts our silent eye service.",
+ "How our body language speaks volumes even when we stay quiet.",
+ "How much fun our amebo gists are whenever we compare notes on life.",
+ "Simply because you are Favour, my sweetheart, my darling baby, and my favorite person.",
+ "Our amebo sessions where no story goes untold and every detail gets analyzed together.",
+ "Our eye service moments that say everything we need to say in half a second.",
+ "How we can communicate with every part of the body, turning tiny gestures into a whole language of our own.",
+ "How deeply you care about the people lucky enough to be close to you.",
+ "The effortless grace you bring into every room you walk into.",
+ "How easy it is to be completely myself whenever I am with you.",
+ "The way your laugh instantly resets my mood.",
+ "Your sweet, clingy moments that remind me how much you want me close.",
+ "How thoughtful your prayers and good wishes always are.",
+ "The genuine warmth behind every hug and every message from you.",
+ "Your curiosity and the interesting way you see the world.",
+ "How calming your presence is when everything around feels noisy.",
+ "The cute expressions you make when you are thinking deeply.",
+ "Your confidence mixed with genuine humility.",
+ "How you celebrate my wins like they are your own.",
+ "The way you remember small things I mentioned in passing.",
+ "Your soft heart and empathy for others.",
+ "How fun it is just doing nothing at all when I am with you.",
+ "Your natural beauty, inside and out.",
+ "The energy you bring into my life every single week.",
+ "How deeply you love without holding back.",
+ "Your voice notes and messages that I always look forward to.",
+ "The way a single look from across the room starts our silent eye service.",
+ "How our body language speaks volumes even when we stay quiet.",
+ "How much fun our amebo gists are whenever we compare notes on life.",
+ "Simply because you are Favour, my sweetheart, my darling baby, and my favorite person.",
+ "Our amebo sessions where no story goes untold and every detail gets analyzed together.",
+ "Our eye service moments that say everything we need to say in half a second.",
+ "How we can communicate with every part of the body, turning tiny gestures into a whole language of our own.",
+ "How deeply you care about the people lucky enough to be close to you.",
+ "The effortless grace you bring into every room you walk into.",
+ "How easy it is to be completely myself whenever I am with you.",
+ "The way your laugh instantly resets my mood.",
+ "Your sweet, clingy moments that remind me how much you want me close.",
+ "How thoughtful your prayers and good wishes always are.",
+ "The genuine warmth behind every hug and every message from you.",
+ "Your curiosity and the interesting way you see the world.",
+ "How calming your presence is when everything around feels noisy.",
+ "The cute expressions you make when you are thinking deeply.",
+ "Your confidence mixed with genuine humility.",
+ "How you celebrate my wins like they are your own.",
+ "The way you remember small things I mentioned in passing.",
+ "Your soft heart and empathy for others.",
+ "How fun it is just doing nothing at all when I am with you.",
+ "Your natural beauty, inside and out.",
+ "The energy you bring into my life every single week.",
+ "How deeply you love without holding back.",
+ "Your voice notes and messages that I always look forward to.",
+ "The way a single look from across the room starts our silent eye service.",
+ "How our body language speaks volumes even when we stay quiet.",
+ "How much fun our amebo gists are whenever we compare notes on life.",
+ "Simply because you are Favour, my sweetheart, my darling baby, and my favorite person.",
+ "Our amebo sessions where no story goes untold and every detail gets analyzed together.",
+ "Our eye service moments that say everything we need to say in half a second.",
+ "How we can communicate with every part of the body, turning tiny gestures into a whole language of our own.",
+ "How deeply you care about the people lucky enough to be close to you.",
+ "The effortless grace you bring into every room you walk into.",
+ "How easy it is to be completely myself whenever I am with you.",
+ "The way your laugh instantly resets my mood.",
+ "Your sweet, clingy moments that remind me how much you want me close.",
+ "How thoughtful your prayers and good wishes always are.",
+ "The genuine warmth behind every hug and every message from you.",
+ "Your curiosity and the interesting way you see the world.",
+ "How calming your presence is when everything around feels noisy.",
+ "The cute expressions you make when you are thinking deeply.",
+ "Your confidence mixed with genuine humility.",
+ "How you celebrate my wins like they are your own.",
+ "The way you remember small things I mentioned in passing.",
+ "Your soft heart and empathy for others.",
+ "How fun it is just doing nothing at all when I am with you.",
+ "Your natural beauty, inside and out.",
+ "The energy you bring into my life every single week.",
+ "How deeply you love without holding back.",
+ "Your voice notes and messages that I always look forward to.",
+ "The way a single look from across the room starts our silent eye service.",
+ "How our body language speaks volumes even when we stay quiet.",
+ "How much fun our amebo gists are whenever we compare notes on life.",
+ "Simply because you are Favour, my sweetheart, my darling baby, and my favorite person.",
+ "Our amebo sessions where no story goes untold and every detail gets analyzed together.",
+ "Our eye service moments that say everything we need to say in half a second.",
+ "How we can communicate with every part of the body, turning tiny gestures into a whole language of our own.",
+ "How deeply you care about the people lucky enough to be close to you.",
+ "The effortless grace you bring into every room you walk into.",
+ "How easy it is to be completely myself whenever I am with you.",
+ "The way your laugh instantly resets my mood.",
+ "Your sweet, clingy moments that remind me how much you want me close.",
+ "How thoughtful your prayers and good wishes always are.",
+ "The genuine warmth behind every hug and every message from you.",
+ "Your curiosity and the interesting way you see the world.",
+ "How calming your presence is when everything around feels noisy.",
+ "The cute expressions you make when you are thinking deeply.",
+ "Your confidence mixed with genuine humility.",
+ "How you celebrate my wins like they are your own.",
+ "The way you remember small things I mentioned in passing.",
+ "Your soft heart and empathy for others.",
+ "How fun it is just doing nothing at all when I am with you.",
+ "Your natural beauty, inside and out.",
+ "The energy you bring into my life every single week.",
+ "How deeply you love without holding back.",
+ "Your voice notes and messages that I always look forward to.",
+ "The way a single look from across the room starts our silent eye service.",
+ "How our body language speaks volumes even when we stay quiet.",
+ "How much fun our amebo gists are whenever we compare notes on life.",
+ "Simply because you are Favour, my sweetheart, my darling baby, and my favorite person.",
+ "Our amebo sessions where no story goes untold and every detail gets analyzed together.",
+ "Our eye service moments that say everything we need to say in half a second.",
+ "How we can communicate with every part of the body, turning tiny gestures into a whole language of our own.",
+ "How deeply you care about the people lucky enough to be close to you.",
+ "The effortless grace you bring into every room you walk into.",
+ "How easy it is to be completely myself whenever I am with you.",
+ "The way your laugh instantly resets my mood.",
+ "Your sweet, clingy moments that remind me how much you want me close.",
+ "How thoughtful your prayers and good wishes always are.",
+ "The genuine warmth behind every hug and every message from you.",
+ "Your curiosity and the interesting way you see the world.",
+ "How calming your presence is when everything around feels noisy.",
+ "The cute expressions you make when you are thinking deeply.",
+ "Your confidence mixed with genuine humility.",
+ "How you celebrate my wins like they are your own.",
+ "The way you remember small things I mentioned in passing.",
+ "Your soft heart and empathy for others.",
+ "How fun it is just doing nothing at all when I am with you.",
+ "Your natural beauty, inside and out.",
+ "The energy you bring into my life every single week.",
+ "How deeply you love without holding back.",
+ "Your voice notes and messages that I always look forward to.",
+ "The way a single look from across the room starts our silent eye service.",
+ "How our body language speaks volumes even when we stay quiet.",
+ "How much fun our amebo gists are whenever we compare notes on life.",
+ "Simply because you are Favour, my sweetheart, my darling baby, and my favorite person.",
+ "Our amebo sessions where no story goes untold and every detail gets analyzed together.",
+ "Our eye service moments that say everything we need to say in half a second.",
+ "How we can communicate with every part of the body, turning tiny gestures into a whole language of our own.",
+ "How deeply you care about the people lucky enough to be close to you.",
+ "The effortless grace you bring into every room you walk into.",
+ "How easy it is to be completely myself whenever I am with you.",
+ "The way your laugh instantly resets my mood.",
+ "Your sweet, clingy moments that remind me how much you want me close.",
+ "How thoughtful your prayers and good wishes always are.",
+ "The genuine warmth behind every hug and every message from you.",
+ "Your curiosity and the interesting way you see the world.",
+ "How calming your presence is when everything around feels noisy.",
+ "The cute expressions you make when you are thinking deeply.",
+ "Your confidence mixed with genuine humility.",
+ "How you celebrate my wins like they are your own.",
+ "The way you remember small things I mentioned in passing.",
+ "Your soft heart and empathy for others.",
+ "How fun it is just doing nothing at all when I am with you.",
+ "Your natural beauty, inside and out.",
+ "The energy you bring into my life every single week.",
+ "How deeply you love without holding back.",
+ "Your voice notes and messages that I always look forward to.",
+ "The way a single look from across the room starts our silent eye service.",
+ "How our body language speaks volumes even when we stay quiet.",
+ "How much fun our amebo gists are whenever we compare notes on life.",
+ "Simply because you are Favour, my sweetheart, my darling baby, and my favorite person.",
+ "Our amebo sessions where no story goes untold and every detail gets analyzed together.",
+ "Our eye service moments that say everything we need to say in half a second.",
+ "How we can communicate with every part of the body, turning tiny gestures into a whole language of our own.",
+ "How deeply you care about the people lucky enough to be close to you.",
+ "The effortless grace you bring into every room you walk into.",
+ "How easy it is to be completely myself whenever I am with you.",
+ "The way your laugh instantly resets my mood.",
+ "Your sweet, clingy moments that remind me how much you want me close.",
+ "How thoughtful your prayers and good wishes always are.",
+ "The genuine warmth behind every hug and every message from you.",
+ "Your curiosity and the interesting way you see the world.",
+ "How calming your presence is when everything around feels noisy.",
+ "The cute expressions you make when you are thinking deeply.",
+ "Your confidence mixed with genuine humility.",
+ "How you celebrate my wins like they are your own.",
+ "The way you remember small things I mentioned in passing.",
+ "Your soft heart and empathy for others.",
+ "How fun it is just doing nothing at all when I am with you.",
+ "Your natural beauty, inside and out.",
+ "The energy you bring into my life every single week.",
+ "How deeply you love without holding back.",
+ "Your voice notes and messages that I always look forward to.",
+ "The way a single look from across the room starts our silent eye service.",
+ "How our body language speaks volumes even when we stay quiet.",
+ "How much fun our amebo gists are whenever we compare notes on life.",
+ "Simply because you are Favour, my sweetheart, my darling baby, and my favorite person.",
+ "Our amebo sessions where no story goes untold and every detail gets analyzed together.",
+ "Our eye service moments that say everything we need to say in half a second.",
+ "How we can communicate with every part of the body, turning tiny gestures into a whole language of our own.",
+ "How deeply you care about the people lucky enough to be close to you.",
+ "The effortless grace you bring into every room you walk into.",
+ "How easy it is to be completely myself whenever I am with you.",
+ "The way your laugh instantly resets my mood.",
+ "Your sweet, clingy moments that remind me how much you want me close.",
+ "How thoughtful your prayers and good wishes always are.",
+ "The genuine warmth behind every hug and every message from you.",
+ "Your curiosity and the interesting way you see the world.",
+ "How calming your presence is when everything around feels noisy.",
+ "The cute expressions you make when you are thinking deeply.",
+ "Your confidence mixed with genuine humility.",
+ "How you celebrate my wins like they are your own.",
+ "The way you remember small things I mentioned in passing.",
+ "Your soft heart and empathy for others.",
+ "How fun it is just doing nothing at all when I am with you.",
+ "Your natural beauty, inside and out.",
+ "The energy you bring into my life every single week.",
+ "How deeply you love without holding back.",
+ "Your voice notes and messages that I always look forward to.",
+ "The way a single look from across the room starts our silent eye service.",
+ "How our body language speaks volumes even when we stay quiet.",
+ "How much fun our amebo gists are whenever we compare notes on life.",
+ "Simply because you are Favour, my sweetheart, my darling baby, and my favorite person.",
+ "Our amebo sessions where no story goes untold and every detail gets analyzed together.",
+ "Our eye service moments that say everything we need to say in half a second.",
+ "How we can communicate with every part of the body, turning tiny gestures into a whole language of our own.",
+ "How deeply you care about the people lucky enough to be close to you.",
+ "The effortless grace you bring into every room you walk into.",
+ "How easy it is to be completely myself whenever I am with you.",
+ "The way your laugh instantly resets my mood.",
+ "Your sweet, clingy moments that remind me how much you want me close.",
+ "How thoughtful your prayers and good wishes always are.",
+ "The genuine warmth behind every hug and every message from you.",
+ "Your curiosity and the interesting way you see the world.",
+ "How calming your presence is when everything around feels noisy.",
+ "The cute expressions you make when you are thinking deeply.",
+ "Your confidence mixed with genuine humility.",
+ "How you celebrate my wins like they are your own.",
+ "The way you remember small things I mentioned in passing.",
+ "Your soft heart and empathy for others.",
+ "How fun it is just doing nothing at all when I am with you.",
+ "Your natural beauty, inside and out.",
+ "The energy you bring into my life every single week.",
+ "How deeply you love without holding back.",
+ "Your voice notes and messages that I always look forward to.",
+ "The way a single look from across the room starts our silent eye service.",
+ "How our body language speaks volumes even when we stay quiet.",
+ "How much fun our amebo gists are whenever we compare notes on life.",
+ "Simply because you are Favour, my sweetheart, my darling baby, and my favorite person.",
+ "Our amebo sessions where no story goes untold and every detail gets analyzed together.",
+ "Our eye service moments that say everything we need to say in half a second.",
+ "How we can communicate with every part of the body, turning tiny gestures into a whole language of our own.",
+ "How deeply you care about the people lucky enough to be close to you.",
+ "The effortless grace you bring into every room you walk into.",
+ "How easy it is to be completely myself whenever I am with you.",
+ "The way your laugh instantly resets my mood.",
+ "Your sweet, clingy moments that remind me how much you want me close.",
+ "How thoughtful your prayers and good wishes always are.",
+ "The genuine warmth behind every hug and every message from you.",
+ "Your curiosity and the interesting way you see the world.",
+ "How calming your presence is when everything around feels noisy.",
+ "The cute expressions you make when you are thinking deeply.",
+ "Your confidence mixed with genuine humility.",
+ "How you celebrate my wins like they are your own.",
+ "The way you remember small things I mentioned in passing.",
+ "Your soft heart and empathy for others.",
+ "How fun it is just doing nothing at all when I am with you.",
+ "Your natural beauty, inside and out.",
+ "The energy you bring into my life every single week.",
+ "How deeply you love without holding back.",
+ "Your voice notes and messages that I always look forward to.",
+ "The way a single look from across the room starts our silent eye service.",
+ "How our body language speaks volumes even when we stay quiet.",
+ "How much fun our amebo gists are whenever we compare notes on life.",
+ "Simply because you are Favour, my sweetheart, my darling baby, and my favorite person.",
+ "Our amebo sessions where no story goes untold and every detail gets analyzed together.",
+ "Our eye service moments that say everything we need to say in half a second.",
+ "How we can communicate with every part of the body, turning tiny gestures into a whole language of our own.",
+ "How deeply you care about the people lucky enough to be close to you.",
+ "The effortless grace you bring into every room you walk into.",
+ "How easy it is to be completely myself whenever I am with you.",
+ "The way your laugh instantly resets my mood.",
+ "Your sweet, clingy moments that remind me how much you want me close.",
+ "How thoughtful your prayers and good wishes always are.",
+ "The genuine warmth behind every hug and every message from you.",
+ "Your curiosity and the interesting way you see the world.",
+ "How calming your presence is when everything around feels noisy.",
+ "The cute expressions you make when you are thinking deeply.",
+ "Your confidence mixed with genuine humility.",
+ "How you celebrate my wins like they are your own.",
+ "The way you remember small things I mentioned in passing.",
+ "Your soft heart and empathy for others.",
+ "How fun it is just doing nothing at all when I am with you.",
+ "Your natural beauty, inside and out.",
+ "The energy you bring into my life every single week.",
+ "How deeply you love without holding back.",
+ "Your voice notes and messages that I always look forward to.",
+ "The way a single look from across the room starts our silent eye service.",
+ "How our body language speaks volumes even when we stay quiet.",
+ "How much fun our amebo gists are whenever we compare notes on life.",
+ "Simply because you are Favour, my sweetheart, my darling baby, and my favorite person.",
+ "Our amebo sessions where no story goes untold and every detail gets analyzed together.",
+ "Our eye service moments that say everything we need to say in half a second.",
+ "How we can communicate with every part of the body, turning tiny gestures into a whole language of our own.",
+ "How deeply you care about the people lucky enough to be close to you.",
+ "The effortless grace you bring into every room you walk into.",
+ "How easy it is to be completely myself whenever I am with you.",
+ "The way your laugh instantly resets my mood.",
+ "Your sweet, clingy moments that remind me how much you want me close.",
+ "How thoughtful your prayers and good wishes always are.",
+ "The genuine warmth behind every hug and every message from you.",
+ "Your curiosity and the interesting way you see the world.",
+ "How calming your presence is when everything around feels noisy.",
+ "The cute expressions you make when you are thinking deeply.",
+ "Your confidence mixed with genuine humility.",
+ "How you celebrate my wins like they are your own."
+];
+
+ function initAmbientParticles() {
+ const container = document.getElementById('ambient canvas');
+ const symbols = ['💜', '💙', '✦', '✨', '♥'];
+ for (let i = 0; i < 22; i++) {
+ const el = document.createElement('span');
+ el.className = 'floating particle';
+ el.textContent = symbols[i % symbols.length];
+ el.style.left = Math.random() * 100 + 'vw';
+ el.style.fontSize = (12 + Math.random() * 13) + 'px';
+ el.style.animationDuration = (12 + Math.random() * 13) + 's';
+ el.style.animationDelay = (Math.random() * 11) + 's';
+ container.appendChild(el);
+ }
+ }
+
+ let audioCtx = null, isPlaying = false, chordTimer = null;
+ function playGentleNote(freq, duration) {
+ if (!audioCtx) return;
+ const osc = audioCtx.createOscillator();
+ const gain = audioCtx.createGain();
+ osc.type = 'sine';
+ osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+ gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.6);
+ gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+ osc.connect(gain); gain.connect(audioCtx.destination);
+ osc.start(); osc.stop(audioCtx.currentTime + duration);
+ }
+ function startMusic() {
+ if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+ if (audioCtx.state === 'suspended') audioCtx.resume();
+ const chords = [
+ [261.63, 329.63, 392.00, 493.88],
+ [220.00, 261.63, 329.63, 392.00],
+ [174.61, 220.00, 261.63, 349.23],
+ [196.00, 246.94, 293.66, 392.00]
+ ];
+ let step = 0;
+ const run = () => {
+ if (!isPlaying) return;
+ chords[step % chords.length].forEach((f, idx) => setTimeout(() => playGentleNote(f, 3.6), idx * 260));
+ step++;
+ };
+ run();
+ chordTimer = setInterval(run, 3800);
+ }
+ function initMusicToggle() {
+ const btn = document.getElementById('musicToggle');
+ btn.addEventListener('click', () => {
+ isPlaying = !isPlaying;
+ if (isPlaying) {
+ btn.classList.add('playing');
+ btn.textContent = '⏸ Pause Melody';
+ startMusic();
+ } else {
+ btn.classList.remove('playing');
+ btn.textContent = '🎵 Play Soft Melody';
+ clearInterval(chordTimer);
+ }
+ });
+ }
+
+ let currentPhotoIndex = 0;
+ function initGallery() {
+ const grid = document.getElementById('galleryGrid');
+ const tilts = [ 2, 1.6, 1.3, 2.1, 1.6, 1.4];
+ PHOTOS.forEach(([src, caption], idx) => {
+ const card = document.createElement('div');
+ card.className = 'polaroid card';
+ card.style.setProperty(' tilt', tilts[idx % tilts.length] + 'deg');
+ card.innerHTML = `<div class="polaroid frame"><img src="${src}" alt="${caption}" loading="lazy"></div><div class="polaroid caption">${caption}</div>`;
+ card.addEventListener('click', () => openLightbox(idx));
+ grid.appendChild(card);
+ });
+ document.getElementById('lbClose').addEventListener('click', () => document.getElementById('lightbox').classList.remove('active'));
+ document.getElementById('lbPrev').addEventListener('click', () => stepLightbox( 1));
+ document.getElementById('lbNext').addEventListener('click', () => stepLightbox(1));
+ document.getElementById('lightbox').addEventListener('click', (e) => {
+ if (e.target.id === 'lightbox') document.getElementById('lightbox').classList.remove('active');
+ });
+ }
+ function openLightbox(idx) {
+ currentPhotoIndex = idx;
+ const [src, caption] = PHOTOS[idx];
+ document.getElementById('lbImg').src = src;
+ document.getElementById('lbCaption').textContent = `${caption} (${idx + 1} of ${PHOTOS.length})`;
+ document.getElementById('lightbox').classList.add('active');
+ }
+ function stepLightbox(dir) {
+ openLightbox((currentPhotoIndex + dir + PHOTOS.length) % PHOTOS.length);
+ }
+
+ let currentPage = 1;
+ const perPage = 24;
+ let filteredReasons = REASONS_419.map((text, idx) => ({ num: idx + 1, text }));
+ function renderReasons() {
+ const grid = document.getElementById('reasonsGrid');
+ grid.innerHTML = '';
+ const totalPages = Math.max(1, Math.ceil(filteredReasons.length / perPage));
+ if (currentPage > totalPages) currentPage = totalPages;
+ const start = (currentPage 1) * perPage;
+ const slice = filteredReasons.slice(start, start + perPage);
+ slice.forEach(item => {
+ const card = document.createElement('div');
+ card.className = 'reason card';
+ card.innerHTML = `<span class="reason badge">#${item.num}</span><span class="reason text">${item.text}</span>`;
+ grid.appendChild(card);
+ });
+ document.getElementById('pageIndicator').textContent = `Showing ${slice.length ? start + 1 : 0} to ${start + slice.length} of ${filteredReasons.length} reasons`;
+ document.getElementById('prevPage').disabled = currentPage <= 1;
+ document.getElementById('nextPage').disabled = currentPage >= totalPages;
+ }
+ function initReasons() {
+ const searchInput = document.getElementById('reasonSearch');
+ const spotlightBox = document.getElementById('spotlightBox');
+ searchInput.addEventListener('input', (e) => {
+ const q = e.target.value.trim().toLowerCase();
+ filteredReasons = REASONS_419.map((text, idx) => ({ num: idx + 1, text })).filter(item => item.text.toLowerCase().includes(q) || String(item.num) === q);
+ currentPage = 1;
+ renderReasons();
+ });
+ document.getElementById('randomReasonBtn').addEventListener('click', () => {
+ const randIdx = Math.floor(Math.random() * REASONS_419.length);
+ document.getElementById('spotlightNum').textContent = `Reason #${randIdx + 1} of 419 💜`;
+ document.getElementById('spotlightText').textContent = REASONS_419[randIdx];
+ spotlightBox.classList.add('show');
+ });
+ document.getElementById('showAllBtn').addEventListener('click', () => {
+ searchInput.value = '';
+ spotlightBox.classList.remove('show');
+ filteredReasons = REASONS_419.map((text, idx) => ({ num: idx + 1, text }));
+ currentPage = 1;
+ renderReasons();
+ });
+ document.getElementById('prevPage').addEventListener('click', () => { if (currentPage > 1) { currentPage ; renderReasons(); } });
+ document.getElementById('nextPage').addEventListener('click', () => { if (currentPage < Math.ceil(filteredReasons.length / perPage)) { currentPage++; renderReasons(); } });
+ renderReasons();
+ }
+
+ function initInteractions() {
+ const btn = document.getElementById('finalSurpriseBtn');
+ const box = document.getElementById('finalRevealBox');
+ btn.addEventListener('click', () => {
+ box.classList.add('open');
+ btn.textContent = 'Forever Yours, My Sweetheart 💜💙';
+ box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+ });
+ const obs = new IntersectionObserver((entries) => {
+ entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+ }, { threshold: 0.1 });
+ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+ }
+
+ document.addEventListener('DOMContentLoaded', () => {
+ initAmbientParticles();
+ initMusicToggle();
+ initGallery();
+ initReasons();
+ initInteractions();
+ });
+ </script>
+</body>
+</html>
